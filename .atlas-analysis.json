@@ -1,0 +1,74 @@
+{
+  "projectType": "frontend",
+  "projectName": "Cat Web",
+  "projectDescription": "A React-based inventory catalogue web application with Auth0 authentication and Material-UI components",
+  "theme": "almond",
+  "primaryColor": "#f1d262",
+  "lightColor": "#7c6c34",
+  "darkColor": "#19160b",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "configuration"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/authentication",
+              "features/dashboard",
+              "features/api-integration"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/development",
+              "guides/building"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Components",
+        "groups": [
+          {
+            "group": "Core Components",
+            "pages": [
+              "components/overview",
+              "components/auth-guard",
+              "components/master-layout",
+              "components/api-testing"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Auth0 authentication integration",
+    "Material-UI component library",
+    "Inventory catalogue management",
+    "Protected API access with JWT tokens",
+    "Responsive layout with drawer navigation",
+    "React Router navigation"
+  ],
+  "publicApiSurface": [
+    "ApiService.getPhoneNumbers()",
+    "ApiService.getContainers()",
+    "ApiService.setAccessToken()",
+    "useApiService hook",
+    "AuthGuard component",
+    "MasterLayout component",
+    "ApiTesting component",
+    "Dashboard page",
+    "ApiTests page"
+  ]
+}
