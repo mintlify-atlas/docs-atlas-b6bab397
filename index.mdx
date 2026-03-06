@@ -1,97 +1,132 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Cat Web"
+description: "A modern React-based inventory catalogue application with secure authentication and intuitive design"
 ---
 
-## Setting up
+<div style={{
+  background: 'linear-gradient(135deg, #f1d262 0%, #7c6c34 100%)',
+  padding: '4rem 2rem',
+  borderRadius: '20px',
+  marginBottom: '3rem',
+  textAlign: 'center'
+}}>
+  <h1 style={{
+    fontSize: '3rem',
+    fontWeight: '700',
+    color: '#19160b',
+    marginBottom: '1rem'
+  }}>
+    Welcome to Cat Web
+  </h1>
+  <p style={{
+    fontSize: '1.25rem',
+    color: '#2e2e2e',
+    maxWidth: '600px',
+    margin: '0 auto'
+  }}>
+    A powerful inventory catalogue web application built with React, Material-UI, and Auth0 authentication
+  </p>
+</div>
 
-Get your documentation site up and running in minutes.
+## Get Started Quickly
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
+Begin your journey with Cat Web in just a few steps.
 
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
+<CardGroup cols={2}>
   <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
+    title="Installation"
+    icon="download"
+    href="/installation"
   >
-    Edit your docs locally and preview them in real time.
+    Set up your development environment and install dependencies
   </Card>
   <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
+    title="Configuration"
+    icon="gear"
+    href="/configuration"
   >
-    Customize the design and colors of your site to match your brand.
+    Configure Auth0 and environment variables for your application
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
+</CardGroup>
+
+## Core Features
+
+Explore what makes Cat Web a powerful catalogue management solution.
+
+<CardGroup cols={3}>
+  <Card
+    title="Auth0 Authentication"
+    icon="shield-check"
+    href="/features/authentication"
   >
-    Organize your docs to help users find what they need and succeed with your product.
+    Secure user authentication with Auth0 integration
   </Card>
   <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
+    title="Dashboard Interface"
+    icon="gauge"
+    href="/features/dashboard"
   >
-    Auto-generate API documentation from OpenAPI specifications.
-  </Card>
-</Columns>
-
-## Create beautiful pages
-
-Everything you need to create world-class documentation.
-
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
+    Clean, responsive dashboard with Material-UI components
   </Card>
   <Card
-    title="Code samples"
+    title="API Integration"
+    icon="plug"
+    href="/features/api-integration"
+  >
+    Seamless backend API integration with JWT token management
+  </Card>
+</CardGroup>
+
+## Component Library
+
+Discover the building blocks of Cat Web.
+
+<CardGroup cols={2}>
+  <Card
+    title="AuthGuard"
+    icon="lock"
+    href="/components/auth-guard"
+  >
+    Route protection component for authenticated users
+  </Card>
+  <Card
+    title="MasterLayout"
+    icon="table-layout"
+    href="/components/master-layout"
+  >
+    Application layout with navigation drawer and app bar
+  </Card>
+  <Card
+    title="ApiTesting"
+    icon="vial"
+    href="/components/api-testing"
+  >
+    Interactive API testing interface component
+  </Card>
+  <Card
+    title="Component Overview"
+    icon="boxes-stacked"
+    href="/components/overview"
+  >
+    Explore all available components and their usage
+  </Card>
+</CardGroup>
+
+## Development Resources
+
+<CardGroup cols={2}>
+  <Card
+    title="Development Guide"
     icon="code"
-    href="/essentials/code"
+    href="/guides/development"
   >
-    Add sample code to demonstrate how to use your product.
+    Learn how to develop and extend Cat Web locally
   </Card>
   <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
+    title="Building for Production"
+    icon="hammer"
+    href="/guides/building"
   >
-    Display images and other media.
+    Build and deploy your application to production
   </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+</CardGroup>

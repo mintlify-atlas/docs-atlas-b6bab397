@@ -1,0 +1,243 @@
+---
+title: 'Authentication'
+description: 'Learn how Cat Web implements Auth0 authentication with protected routes and JWT token management'
+---
+
+## Overview
+
+Cat Web uses Auth0 for secure authentication, providing a seamless login experience with OAuth 2.0 and JWT token management. The application protects routes and API calls using Auth0's React SDK.
+
+## Auth0 Integration
+
+The application wraps the entire app with the `Auth0Provider` in the main entry point:
+
+```tsx src/main.tsx
+import { Auth0Provider } from '@auth0/auth0-react';
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <Auth0Provider
+      domain={import.meta.env.VITE_AUTH0_DOMAIN}
+      clientId={import.meta.env.VITE_AUTH0_CLIENT_ID}
+      authorizationParams={{
+        redirect_uri: window.location.origin,
+        audience: import.meta.env.VITE_AUTH0_AUDIENCE,
+      }}
+    >
+      <App />
+    </Auth0Provider>
+    <ToastContainer />
+  </StrictMode>,
+)
+```
+
+### Environment Variables
+
+The following environment variables are required:
+
+- `VITE_AUTH0_DOMAIN` - Your Auth0 tenant domain
+- `VITE_AUTH0_CLIENT_ID` - Your Auth0 application client ID
+- `VITE_AUTH0_AUDIENCE` - Your Auth0 API audience identifier
+
+## Authentication Flow
+
+<Steps>
+  <Step title="User Access">
+    When a user attempts to access a protected route, the `AuthGuard` component checks authentication status.
+  </Step>
+  
+  <Step title="Login Redirect">
+    If not authenticated, the user is shown the Login component with a popup-based login flow.
+  </Step>
+  
+  <Step title="Token Management">
+    After successful authentication, Auth0 manages JWT tokens automatically, including refresh token rotation.
+  </Step>
+  
+  <Step title="Protected Access">
+    Authenticated users can access protected routes and make API calls with their access token.
+  </Step>
+</Steps>
+
+## Login Component
+
+The Login component provides a simple, centered login button that triggers Auth0's popup authentication:
+
+```tsx src/components/Login.tsx
+import React from 'react';
+import { Button, Container, Box } from '@mui/material';
+import { useAuth0 } from '@auth0/auth0-react';
+
+const Login: React.FC = () => {
+    const { loginWithPopup } = useAuth0();
+
+    const handleLogin = () => {
+        loginWithPopup();
+    };
+
+    return (
+        <Container maxWidth="sm">
+            <Box
+                display="flex"
+                justifyContent="center"
+                alignItems="center"
+                minHeight="100vh"
+            >
+                <Button 
+                    variant="contained" 
+                    color="primary" 
+                    size="large"
+                    onClick={handleLogin}
+                >
+                    Log In
+                </Button>
+            </Box>
+        </Container>
+    );
+};
+```
+
+## Protected Routes with AuthGuard
+
+The `AuthGuard` component protects routes by checking authentication status before rendering protected content:
+
+```tsx src/components/AuthGuard.tsx
+import React from 'react';
+import { useAuth0 } from '@auth0/auth0-react';
+import { CircularProgress, Box } from '@mui/material';
+import Login from './Login';
+
+interface AuthGuardProps {
+    component: React.ReactElement;
+}
+
+const AuthGuard: React.FC<AuthGuardProps> = ({ component }) => {
+    const { isAuthenticated, isLoading, error } = useAuth0();
+
+    if (isLoading) {
+        return (
+            <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
+                <CircularProgress />
+            </Box>
+        );
+    }
+
+    if (!isAuthenticated) {
+        console.log('User is not authenticated, redirecting to login');
+        return <Login />;
+    }
+
+    if (error) {
+        return <div>Oops... {error.message}</div>;
+    }   
+
+    return <>{component}</>;
+};
+```
+
+### How It Works
+
+<Tabs>
+  <Tab title="Loading State">
+    While Auth0 checks authentication status, a centered loading spinner is displayed:
+    
+    ```tsx
+    if (isLoading) {
+        return (
+            <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
+                <CircularProgress />
+            </Box>
+        );
+    }
+    ```
+  </Tab>
+  
+  <Tab title="Unauthenticated">
+    If the user is not authenticated, they are shown the Login component:
+    
+    ```tsx
+    if (!isAuthenticated) {
+        return <Login />;
+    }
+    ```
+  </Tab>
+  
+  <Tab title="Authenticated">
+    If authenticated, the protected component is rendered:
+    
+    ```tsx
+    return <>{component}</>;
+    ```
+  </Tab>
+  
+  <Tab title="Error Handling">
+    Authentication errors are caught and displayed:
+    
+    ```tsx
+    if (error) {
+        return <div>Oops... {error.message}</div>;
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Logout Functionality
+
+Users can log out from the Dashboard or navigation drawer. The logout function redirects users back to the application origin:
+
+```tsx src/pages/Dashboard/Dashboard.tsx
+const { user, logout } = useAuth0();
+
+<Button onClick={() => logout({ logoutParams: { returnTo: window.location.origin } })}>
+    Logout
+</Button>
+```
+
+<Note>
+  The `returnTo` parameter ensures users are redirected back to your application after logout. Make sure this URL is configured in your Auth0 application's "Allowed Logout URLs".
+</Note>
+
+## Accessing User Information
+
+The Auth0 hook provides access to user profile information:
+
+```tsx
+const { user, isAuthenticated } = useAuth0();
+
+if (isAuthenticated) {
+    console.log(user?.name);  // User's name
+    console.log(user?.email); // User's email
+}
+```
+
+## Security Best Practices
+
+<CardGroup cols={2}>
+  <Card title="Token Management" icon="key">
+    Auth0 handles token refresh automatically. Access tokens are stored securely and never exposed in localStorage.
+  </Card>
+  
+  <Card title="API Protection" icon="shield">
+    All API calls include the JWT token in the Authorization header for server-side validation.
+  </Card>
+  
+  <Card title="Popup Flow" icon="window-restore">
+    Using popup authentication provides better UX than redirects while maintaining security.
+  </Card>
+  
+  <Card title="Error Handling" icon="triangle-exclamation">
+    Authentication errors are gracefully handled and displayed to users.
+  </Card>
+</CardGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Dashboard" icon="gauge" href="/features/dashboard">
+    Learn about the dashboard UI and navigation
+  </Card>
+  
+  <Card title="API Integration" icon="plug" href="/features/api-integration">
+    Discover how API calls use JWT tokens
+  </Card>
+</CardGroup>

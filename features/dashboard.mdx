@@ -1,0 +1,339 @@
+---
+title: 'Dashboard'
+description: 'Explore the Material-UI powered dashboard with navigation drawer and user interface components'
+---
+
+## Overview
+
+Cat Web features a Material-UI based dashboard with a responsive navigation drawer, AppBar, and user-friendly interface. The layout is built with modern React patterns and provides seamless navigation throughout the application.
+
+## Dashboard Page
+
+The main dashboard page welcomes authenticated users and provides quick access to logout functionality:
+
+```tsx src/pages/Dashboard/Dashboard.tsx
+import React from 'react';
+import { Box, Button, Typography } from '@mui/material';
+import { useAuth0 } from '@auth0/auth0-react';
+
+const Dashboard: React.FC = () => {
+    const { user, logout } = useAuth0();
+
+    return (
+        <Box sx={{ my: 4 }}>
+            <Typography variant="h4" component="h1" gutterBottom>
+                Dashboard
+            </Typography>
+            <Typography variant="h2" component="h2" gutterBottom>
+                Welcome, {user?.name}
+            </Typography>
+            <Button onClick={() => logout({ logoutParams: { returnTo: window.location.origin } })}>
+                Logout
+            </Button>
+        </Box>
+    );
+};
+```
+
+### Key Features
+
+<CardGroup cols={2}>
+  <Card title="Personalized Greeting" icon="user">
+    Displays the authenticated user's name from Auth0
+  </Card>
+  
+  <Card title="Quick Logout" icon="right-from-bracket">
+    One-click logout with automatic redirect
+  </Card>
+  
+  <Card title="Material-UI Styling" icon="palette">
+    Consistent spacing and typography using MUI's sx prop
+  </Card>
+  
+  <Card title="Responsive Layout" icon="mobile">
+    Adapts to different screen sizes automatically
+  </Card>
+</CardGroup>
+
+## Master Layout
+
+The `MasterLayout` component provides the application shell with an AppBar, navigation drawer, and content area:
+
+### AppBar Component
+
+The AppBar displays the application title, user information, and menu toggle:
+
+```tsx src/components/MasterLayout.tsx
+<AppBar position="static">
+    <Toolbar sx={{ justifyContent: 'space-between' }}>
+        <Box sx={{ display: 'flex', alignItems: 'center' }}>
+            <Inventory2Icon sx={{ mr: 1 }} />
+            <Typography variant="h6" component="div">
+                Inventory catalogue
+            </Typography>
+        </Box>
+        {isAuthenticated && !isLoading && (
+            <Box display="flex" alignItems="center">
+                <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                    <Typography variant="body1" sx={{ mr: 2 }}>
+                        {user?.name}
+                    </Typography>
+                </Box>
+                <IconButton
+                    color="inherit"
+                    aria-label="open drawer"
+                    edge="end"
+                    onClick={toggleDrawer}
+                >
+                    <MenuIcon />
+                </IconButton>
+            </Box>
+        )}
+    </Toolbar>
+</AppBar>
+```
+
+<Note>
+  The AppBar conditionally renders the user menu only when a user is authenticated, providing a clean interface for unauthenticated visitors.
+</Note>
+
+## Navigation Drawer
+
+The navigation drawer provides access to all major sections of the application:
+
+```tsx src/components/MasterLayout.tsx
+<Drawer
+    anchor="right"
+    open={drawerOpen}
+    onClose={toggleDrawer}
+>
+    <Box
+        sx={{ width: 250 }}
+        role="presentation"
+        onClick={toggleDrawer}
+    >
+        <List>
+            <ListItem>
+                <Link to="/" style={{ textDecoration: 'none', color: 'inherit', display: 'block', width: '100%' }}>
+                    <ListItemButton>
+                        <ListItemIcon>
+                            <HomeIcon />
+                        </ListItemIcon>
+                        <ListItemText primary="Home" />
+                    </ListItemButton>
+                </Link>
+            </ListItem>
+            <ListItem>
+                <Link to="/dashboard" style={{ textDecoration: 'none', color: 'inherit', display: 'block', width: '100%' }}>
+                    <ListItemButton>
+                        <ListItemIcon>
+                            <Inventory2Icon />
+                        </ListItemIcon>
+                        <ListItemText primary="Inventory" />
+                    </ListItemButton>
+                </Link>
+            </ListItem>
+            <ListItem>
+                <Link to="/api-tests" style={{ textDecoration: 'none', color: 'inherit', display: 'block', width: '100%' }}>
+                    <ListItemButton>
+                        <ListItemIcon>
+                            <ApiIcon />
+                        </ListItemIcon>
+                        <ListItemText primary="API tests" />
+                    </ListItemButton>
+                </Link>
+            </ListItem>
+            <ListItem>
+                <ListItemButton onClick={() => {
+                    logout({ logoutParams: { returnTo: window.location.origin } });
+                }}>
+                    <ListItemIcon>
+                        <LogoutIcon />
+                    </ListItemIcon>
+                    <ListItemText primary="Logout" />
+                </ListItemButton>
+            </ListItem>
+        </List>
+    </Box>
+</Drawer>
+```
+
+### Navigation Items
+
+<Tabs>
+  <Tab title="Home">
+    Takes users to the landing page:
+    
+    ```tsx
+    <Link to="/">
+        <ListItemButton>
+            <ListItemIcon><HomeIcon /></ListItemIcon>
+            <ListItemText primary="Home" />
+        </ListItemButton>
+    </Link>
+    ```
+  </Tab>
+  
+  <Tab title="Inventory">
+    Navigates to the main dashboard:
+    
+    ```tsx
+    <Link to="/dashboard">
+        <ListItemButton>
+            <ListItemIcon><Inventory2Icon /></ListItemIcon>
+            <ListItemText primary="Inventory" />
+        </ListItemButton>
+    </Link>
+    ```
+  </Tab>
+  
+  <Tab title="API Tests">
+    Opens the API testing interface:
+    
+    ```tsx
+    <Link to="/api-tests">
+        <ListItemButton>
+            <ListItemIcon><ApiIcon /></ListItemIcon>
+            <ListItemText primary="API tests" />
+        </ListItemButton>
+    </Link>
+    ```
+  </Tab>
+  
+  <Tab title="Logout">
+    Logs out the current user:
+    
+    ```tsx
+    <ListItemButton onClick={() => logout({ logoutParams: { returnTo: window.location.origin } })}>
+        <ListItemIcon><LogoutIcon /></ListItemIcon>
+        <ListItemText primary="Logout" />
+    </ListItemButton>
+    ```
+  </Tab>
+</Tabs>
+
+## Material-UI Components
+
+The dashboard leverages several Material-UI components:
+
+<AccordionGroup>
+  <Accordion title="Layout Components">
+    - `Box` - Flexible container with sx prop for styling
+    - `Container` - Responsive wrapper for main content
+    - `AppBar` - Top application bar
+    - `Toolbar` - AppBar content container
+  </Accordion>
+  
+  <Accordion title="Navigation Components">
+    - `Drawer` - Sliding navigation panel
+    - `List` - Navigation menu container
+    - `ListItem` - Individual menu items
+    - `ListItemButton` - Clickable list items
+    - `ListItemIcon` - Icons for menu items
+    - `ListItemText` - Text labels for menu items
+  </Accordion>
+  
+  <Accordion title="Typography & Display">
+    - `Typography` - Text with consistent styling
+    - `Button` - Action buttons
+    - `IconButton` - Icon-only buttons
+  </Accordion>
+  
+  <Accordion title="Icons">
+    - `Inventory2Icon` - Inventory/catalogue icon
+    - `MenuIcon` - Hamburger menu icon
+    - `HomeIcon` - Home navigation icon
+    - `LogoutIcon` - Logout action icon
+    - `ApiIcon` - API testing icon
+  </Accordion>
+</AccordionGroup>
+
+## Drawer State Management
+
+The drawer uses React's `useState` hook for simple, effective state management:
+
+```tsx src/components/MasterLayout.tsx
+const [drawerOpen, setDrawerOpen] = useState(false);
+
+const toggleDrawer = () => {
+    setDrawerOpen(!drawerOpen);
+};
+```
+
+The drawer automatically closes when a navigation item is clicked:
+
+```tsx
+<Box
+    sx={{ width: 250 }}
+    role="presentation"
+    onClick={toggleDrawer}  // Closes drawer on any click
+>
+```
+
+## Layout Structure
+
+The layout uses a flex column structure to ensure the footer stays at the bottom:
+
+```tsx src/components/MasterLayout.tsx
+<Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+    <AppBar position="static">
+        {/* AppBar content */}
+    </AppBar>
+
+    <Drawer>
+        {/* Navigation drawer */}
+    </Drawer>
+
+    <Container component="main" sx={{ flexGrow: 1, py: 3 }}>
+        <Outlet />  {/* React Router renders child routes here */}
+    </Container>
+</Box>
+```
+
+<Note>
+  The `<Outlet />` component from React Router renders the active route's component within the layout.
+</Note>
+
+## Styling with sx Prop
+
+Material-UI's `sx` prop provides inline styling with theme access:
+
+<CodeGroup>
+
+```tsx Spacing
+<Box sx={{ my: 4 }}>  {/* margin-top and margin-bottom: 4 * theme spacing */}
+```
+
+```tsx Flexbox
+<Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+```
+
+```tsx Responsive Width
+<Box sx={{ width: 250 }}>
+```
+
+```tsx Combined Properties
+<Container component="main" sx={{ flexGrow: 1, py: 3 }}>
+```
+
+</CodeGroup>
+
+## Responsive Design
+
+The layout automatically adapts to different screen sizes:
+
+- **Mobile**: Drawer provides compact navigation
+- **Tablet**: Full drawer width with touch-friendly targets
+- **Desktop**: Smooth drawer animations and hover states
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Authentication" icon="lock" href="/features/authentication">
+    Learn how Auth0 protects the dashboard
+  </Card>
+  
+  <Card title="API Integration" icon="code" href="/features/api-integration">
+    See how the dashboard fetches data from APIs
+  </Card>
+</CardGroup>
